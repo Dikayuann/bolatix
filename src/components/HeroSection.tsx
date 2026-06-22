@@ -1,132 +1,93 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight, Play, Star } from 'lucide-react'
+import { Flag, Trophy, Target } from 'lucide-react'
 import heroImg from '../assets/hero_stadium.png'
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex flex-col">
+    <section className="relative flex flex-col z-0">
       {/* Stadium Background */}
-      <div className="relative flex-1 flex flex-col">
-        <div className="relative h-[55vh] md:h-[70vh] overflow-hidden">
-          <img
-            src={heroImg}
-            alt="Stadium background"
-            className="w-full h-full object-cover"
-          />
-          <div className="hero-overlay absolute inset-0" />
+      <div className="relative h-[65vh] md:h-[75vh] w-full overflow-hidden">
+        <img
+          src={heroImg}
+          alt="Stadium background"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/40" />
 
-          {/* Hero Content Overlay */}
-          <div className="absolute inset-0 flex flex-col justify-end pb-8 px-4 md:px-8 max-w-6xl mx-auto w-full">
-            {/* Match Badge */}
-            <div className="flex items-center gap-2 mb-3 animate-slide-up">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/90 text-white text-xs font-bold uppercase tracking-wider">
-                <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
-                Live Preview
-              </span>
-              <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur text-white text-xs font-semibold">
-                TIMNAS CUP 2025
-              </span>
-            </div>
-
-            {/* Match Title */}
-            <div className="animate-slide-up" style={{ animationDelay: '0.1s' }}>
-              <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-1">
-                INDONESIA
-                <span className="text-red-400"> vs </span>
-                THAILAND
-              </h1>
-              <p className="text-white/80 text-sm md:text-base mb-4">
-                Stadion GBK Jakarta • 25 Maret 2025 • 19:30 WIB
-              </p>
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex gap-3 animate-slide-up" style={{ animationDelay: '0.2s' }}>
-              <Link
-                to="/register"
-                className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-red hover:-translate-y-0.5"
-              >
-                Pesan Sekarang
-                <ChevronRight size={16} />
-              </Link>
-              <button className="flex items-center gap-2 bg-white/20 backdrop-blur hover:bg-white/30 text-white font-semibold px-5 py-3 rounded-xl transition-all border border-white/30">
-                <Play size={14} fill="white" />
-                Detail Laga
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Match Tabs & Info Cards */}
-        <div className="bg-white -mt-4 rounded-t-3xl pt-6 px-4 md:px-8 max-w-6xl mx-auto w-full">
-          {/* Tab Navigation */}
-          <div className="flex gap-2 overflow-x-auto pb-4 scrollbar-hide">
-            {['TIMNAS', 'LOKAL', 'AFC CUP', 'PIALA FA', 'LIGA 1'].map((tab, i) => (
-              <button
-                key={tab}
-                className={`flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
-                  i === 0
-                    ? 'bg-red-600 text-white shadow-red'
-                    : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
+        {/* Hero Content Overlay */}
+        <div className="absolute inset-0 flex flex-col justify-end pb-[60px] px-[24px] max-w-6xl mx-auto w-full">
+          
+          {/* Match Badge */}
+          <div className="flex items-center mb-[8px]">
+            <span className="px-[16px] py-[4px] rounded-[12px] bg-[#1877f2] text-white text-[12px] font-bold tracking-[0.6px] uppercase">
+              GARUDA CHAMPIONSHIP SERIES
+            </span>
           </div>
 
-          {/* Feature Cards */}
-          <div className="grid grid-cols-3 gap-3 pb-2">
-            {[
-              {
-                emoji: '🛡️',
-                title: 'Tiket Aman & Resmi',
-                desc: 'Harga tiket ab Rp20 rb. Dijamin resmi, tanpa risiko tiket palsu.',
-                color: 'text-green-600',
-                bg: 'bg-green-50',
-              },
-              {
-                emoji: '💳',
-                title: 'Pembayaran Lengkap',
-                desc: 'Transfer bank, e-wallet, kartu kredit & lebih banyak metode.',
-                color: 'text-blue-600',
-                bg: 'bg-blue-50',
-              },
-              {
-                emoji: '⚡',
-                title: 'Akses Masuk Cepat',
-                desc: 'Scan QR di pintu masuk. Mudah & tanpa antre lama.',
-                color: 'text-orange-600',
-                bg: 'bg-orange-50',
-              },
-            ].map((f) => (
-              <div key={f.title} className="card p-3 md:p-4">
-                <div className={`w-8 h-8 ${f.bg} rounded-lg flex items-center justify-center mb-2 text-sm`}>
-                  {f.emoji}
-                </div>
-                <h3 className={`text-xs font-bold ${f.color} mb-1 leading-tight`}>{f.title}</h3>
-                <p className="text-[10px] text-gray-500 leading-relaxed hidden md:block">{f.desc}</p>
+          {/* Match Title */}
+          <div className="mb-[4px]">
+            <h1 className="text-[24px] md:text-[36px] font-bold text-white leading-tight">
+              INDONESIA vs MOZAMBIK
+            </h1>
+          </div>
+
+          {/* Match Date & Venue */}
+          <div className="mb-[16px] max-w-[448px]">
+            <p className="text-[16px] text-white/90 leading-[24px]">
+              Stadion Utama Gelora Bung Karno, Jakarta.<br />
+              09 Juni 2026 - 20:00 WIB.
+            </p>
+          </div>
+
+          {/* CTA Buttons */}
+          <div className="flex gap-[16px] w-full max-w-[448px]">
+            <Link
+              to="/register"
+              className="flex-1 bg-[#d90429] hover:bg-red-700 text-white font-semibold text-[20px] py-[14px] rounded-[8px] flex items-center justify-center transition-all shadow-[0_4px_6px_-4px_rgba(0,0,0,0.1)] active:scale-[0.98]"
+            >
+              <div className="text-center leading-[22px]">
+                <div>Pesan</div>
+                <div>Sekarang</div>
               </div>
-            ))}
+            </Link>
+            <Link to="/login" className="flex-1 bg-white/20 backdrop-blur-md border border-white/30 hover:bg-white/30 text-white font-semibold text-[20px] py-[14px] rounded-[8px] flex items-center justify-center transition-all active:scale-[0.98]">
+              <div className="text-center leading-[22px]">
+                <div>Detail</div>
+                <div>Laga</div>
+              </div>
+            </Link>
           </div>
         </div>
+      </div>
 
-        {/* Rating bar */}
-        <div className="bg-white px-4 md:px-8 max-w-6xl mx-auto w-full">
-          <div className="flex items-center gap-3 py-3 border-t border-gray-100">
-            <div className="flex">
-              {[1,2,3,4,5].map(i => (
-                <Star key={i} size={12} className="text-yellow-400 fill-yellow-400" />
-              ))}
+      {/* Quick Filters (Floating over the transition) */}
+      <div className="w-full max-w-6xl mx-auto px-[16px] -mt-[35px] pb-[24px] relative z-20">
+        <div className="flex justify-between gap-[10px]">
+          
+          {/* Timnas */}
+          <button className="flex-1 bg-white border border-[#e4beb6]/50 rounded-[8px] py-[16px] flex flex-col items-center justify-center shadow-md hover:shadow-lg transition-all group">
+            <div className="w-[24px] h-[24px] mb-[8px] flex items-center justify-center text-[#d90429] group-hover:scale-110 transition-transform">
+              <Flag size={24} strokeWidth={2.5} />
             </div>
-            <span className="text-xs font-semibold text-gray-700">4.9/5</span>
-            <span className="text-xs text-gray-400">dari 12.800+ pengguna</span>
-            <div className="ml-auto flex -space-x-2">
-              {['bg-red-400', 'bg-blue-400', 'bg-green-400', 'bg-purple-400'].map((c, i) => (
-                <div key={i} className={`w-6 h-6 rounded-full ${c} border-2 border-white`} />
-              ))}
+            <span className="font-bold text-[12px] text-black tracking-[0.6px]">TIMNAS</span>
+          </button>
+
+          {/* Liga 1 */}
+          <button className="flex-1 bg-white border border-[#e4beb6]/50 rounded-[8px] py-[16px] flex flex-col items-center justify-center shadow-md hover:shadow-lg transition-all group">
+            <div className="w-[24px] h-[24px] mb-[8px] flex items-center justify-center text-[#d90429] group-hover:scale-110 transition-transform">
+              <Target size={24} strokeWidth={2.5} />
             </div>
-          </div>
+            <span className="font-bold text-[12px] text-black tracking-[0.6px]">LIGA 1</span>
+          </button>
+
+          {/* AFC Champions */}
+          <button className="flex-1 bg-white border border-[#e4beb6]/50 rounded-[8px] py-[16px] flex flex-col items-center justify-center shadow-md hover:shadow-lg transition-all group">
+            <div className="w-[24px] h-[24px] mb-[8px] flex items-center justify-center text-[#d90429] group-hover:scale-110 transition-transform">
+              <Trophy size={24} strokeWidth={2.5} />
+            </div>
+            <span className="font-bold text-[12px] text-black tracking-[0.6px] text-center px-1 leading-tight">AFC<br/>CHAMPIONS</span>
+          </button>
+
         </div>
       </div>
     </section>

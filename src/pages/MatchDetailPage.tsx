@@ -1,12 +1,9 @@
-import { useState, Suspense } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
-import { ArrowLeft, Calendar, MapPin, ChevronDown, ChevronUp, Info } from 'lucide-react'
-import { Canvas } from '@react-three/fiber'
-import { Environment, ContactShadows } from '@react-three/drei'
-import { Stadium, ZONES, SHORT_NAMES } from '../components/Stadium3D'
+import { useNavigate, useLocation } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
 import heroStadium from '../assets/hero_stadium.png'
+import bannerImg from '../assets/banner2.png'
+import type { MatchData } from '../data/matches'
 
-// ─── Catatan penting data ─────────────────────────────────────────────────────
 const NOTES = [
   '1 tiket berlaku untuk 1 akun Garuda ID yang terverifikasi. Data di tiket harus sesuai dengan kartu identitas asli (KTP/Paspor) saat pengecekan di pintu masuk.',
   'Anak-anak di atas usia 3 tahun atau memiliki tinggi badan lebih dari 120 cm wajib memiliki tiket sendiri dan didampingi oleh orang dewasa.',
@@ -16,176 +13,166 @@ const NOTES = [
 
 export default function MatchDetailPage() {
   const navigate = useNavigate()
-  const [showNotes, setShowNotes] = useState(false)
+  const location = useLocation()
+  const match = location.state?.match as MatchData | undefined
+
+  if (!match) {
+    return (
+      <div className="flex flex-col min-h-screen bg-white font-['Inter',sans-serif] items-center justify-center p-[24px]">
+        <p className="text-black mb-[16px]">Pertandingan tidak ditemukan.</p>
+        <button onClick={() => navigate('/home')} className="bg-[#EF3E42] text-white px-[20px] py-[10px] rounded-full font-bold">Kembali ke Beranda</button>
+      </div>
+    )
+  }
+
+  // Determine banner image
+  let matchBanner = match.graphic || bannerImg
+  // For club matches with no graphic, we could construct a visual banner, but let's just use a placeholder for now
+  if (match.type === 'club') {
+    matchBanner = heroStadium // fallback
+  }
 
   return (
-    <div className="flex flex-col min-h-screen bg-white pb-32">
-
-      {/* Header */}
-      <header className="flex items-center px-4 pt-12 pb-3 bg-white sticky top-0 z-40 border-b border-gray-100">
+    <div className="flex flex-col min-h-screen bg-white font-['Inter',sans-serif] pb-[100px]">
+      
+      {/* ── HEADER ── */}
+      <header className="flex items-center px-[24px] pt-[16px] pb-[16px] bg-white sticky top-0 z-40">
         <button
           onClick={() => navigate(-1)}
-          className="w-9 h-9 flex items-center justify-center rounded-full border border-gray-200 hover:bg-gray-50 transition"
+          className="w-[40px] h-[40px] flex items-center justify-center rounded-full border border-gray-200 hover:bg-gray-50 transition shadow-sm"
         >
-          <ArrowLeft size={18} className="text-gray-800" />
+          <ArrowLeft size={20} className="text-black" />
         </button>
-        <h1 className="flex-1 text-center font-bold text-[15px] text-gray-900 pr-9">Detail</h1>
+        <h1 className="flex-1 font-bold text-[18px] text-black text-center pr-[40px]">
+          Detail
+        </h1>
       </header>
 
-      {/* Hero banner */}
-      <div className="relative mx-4 mt-4 rounded-2xl overflow-hidden" style={{ height: 156 }}>
-        <img src={heroStadium} alt="Stadium" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-black/80" />
+      {/* ── HERO SECTION ── */}
+      <div className="relative w-full h-[320px]">
+        {/* Background Image that fades to white at bottom */}
+        <div className="absolute inset-0">
+          <img src={heroStadium} alt="Stadium Background" className="w-full h-full object-cover opacity-80" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-white" />
+        </div>
 
-        <div className="absolute inset-0 flex flex-col items-end justify-end p-4 gap-2">
-          <p className="text-[9px] font-semibold tracking-widest text-white/60 uppercase self-start">
-            GARUDA CHAMPIONSHIP SERIES
-          </p>
-          <div className="flex items-center gap-3 self-start">
-            <div className="flex items-center gap-2">
-              <span className="text-2xl">🇮🇩</span>
-              <span className="text-white text-[11px] font-black">INDONESIA</span>
+        {/* Content over background */}
+        <div className="relative z-10 flex flex-col items-center pt-[24px] px-[24px]">
+          {match.type === 'club' ? (
+            <div className="w-full bg-white/90 backdrop-blur-sm rounded-[16px] shadow-lg mb-[24px] p-[16px] border-[2px] border-[#0E56A8] flex items-center justify-center gap-[16px]" style={{ minHeight: '160px' }}>
+              <img src={match.team1?.logo} alt={match.team1?.name} className="w-[60px] h-[60px] object-contain" />
+              <span className="font-black text-[24px] text-[#0E56A8] italic">VS</span>
+              <img src={match.team2?.logo} alt={match.team2?.name} className="w-[60px] h-[60px] object-contain" />
             </div>
-            <span className="text-white/60 text-xs font-bold">VS</span>
-            <div className="flex items-center gap-2">
-              <span className="text-2xl">🇲🇿</span>
-              <span className="text-white text-[11px] font-black">MOZAMBIQUE</span>
-            </div>
+          ) : (
+            <>
+              {match.graphic ? (
+                <img
+                  src={matchBanner}
+                  alt="Match Banner"
+                  className="w-full rounded-[16px] object-cover shadow-sm mb-[24px]"
+                  style={{ maxHeight: '160px' }}
+                />
+              ) : (
+                <div className="w-full bg-white/90 backdrop-blur-sm rounded-[16px] shadow-lg mb-[24px] p-[16px] border-[2px] border-[#E61C38] flex items-center justify-center gap-[16px]" style={{ minHeight: '160px' }}>
+                  {match.team1?.logo ? (
+                    <img src={match.team1.logo} alt={match.team1?.name} className="w-[60px] h-[60px] object-contain" />
+                  ) : (
+                    <span className="text-[64px]">{match.team1?.code}</span>
+                  )}
+                  <span className="font-black text-[24px] text-[#E61C38] italic">VS</span>
+                  {match.team2?.logo ? (
+                    <img src={match.team2.logo} alt={match.team2?.name} className="w-[60px] h-[60px] object-contain" />
+                  ) : (
+                    <span className="text-[64px]">{match.team2?.code}</span>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+
+          <div className="w-full text-left">
+            <h2 className="text-[22px] font-bold text-black leading-snug">
+              {match.title}
+            </h2>
+            <p className="text-[13px] text-gray-700 mt-[8px]">Match {match.time} WIB | {match.title}</p>
           </div>
-          <p className="text-white/50 text-[10px] self-start">5 &amp; 9 Juni 2026 • GBK Jakarta</p>
         </div>
       </div>
 
-      {/* Title block */}
-      <div className="px-5 pt-4 pb-4 border-b border-gray-100">
-        <h2 className="text-[17px] font-black text-gray-900 leading-snug">
-          FIFA Matchday : Indonesia vs Mozambik
-        </h2>
-        <p className="text-[11px] text-gray-400 mt-1">Match 20:00 WIB | Indonesia vs Mozambik</p>
-        <div className="flex items-center gap-4 mt-3">
-          <div className="flex items-center gap-1.5">
-            <Calendar size={12} className="text-[#EF3E42]" />
-            <span className="text-[11px] text-gray-600">09 Juni 2026</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <MapPin size={12} className="text-[#EF3E42]" />
-            <span className="text-[11px] text-gray-600">GBK, Jakarta</span>
-          </div>
-        </div>
-      </div>
+      <div className="px-[24px] mt-[16px]">
+        {/* Divider */}
+        <hr className="border-t border-black mb-[24px]" />
 
-      <div className="px-5 pt-5 space-y-6">
-
-        {/* Stadion Info */}
-        <div>
-          <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wide mb-1">Stadion</p>
-          <p className="text-[13px] font-semibold text-gray-800">
-            Stadion Gelora Bung Karno, Jakarta, Indonesia.
-          </p>
-        </div>
-
-        {/* Stadium 3D preview */}
-        <div>
-          <div className="flex items-center justify-between mb-3">
-            <p className="text-[13px] font-bold text-gray-900">Denah Tribun</p>
-            <Link
-              to="/select-tribun"
-              className="text-[11px] font-semibold text-[#EF3E42]"
-            >
-              Pilih →
-            </Link>
+        {/* ── DETAILS ── */}
+        <div className="space-y-[20px]">
+          <div>
+            <h3 className="font-bold text-[15px] text-black">Tanggal</h3>
+            <p className="text-[14px] text-black mt-[4px]">{match.date}</p>
           </div>
-          
-          <div className="bg-[#F0F9FF] rounded-2xl overflow-hidden border border-gray-200 shadow-inner relative" style={{ height: 180 }}>
-            <Canvas shadows camera={{ position: [0, 26, 32], fov: 42 }}>
-              <ambientLight intensity={0.5} />
-              <directionalLight 
-                position={[15, 40, 25]} 
-                intensity={1.2} 
-                castShadow 
-                shadow-mapSize={[1024, 1024]}
-                shadow-camera-left={-20}
-                shadow-camera-right={20}
-                shadow-camera-top={20}
-                shadow-camera-bottom={-20}
-              />
-              <Suspense fallback={null}>
-                <Environment preset="city" />
-                <Stadium interactive={false} />
-                <ContactShadows position={[0, -0.05, 0]} opacity={0.7} scale={50} blur={2.5} far={15} />
-              </Suspense>
-            </Canvas>
-          </div>
-        </div>
 
-        {/* Genre */}
-        <div>
-          <p className="text-[13px] font-bold text-gray-900 mb-2">Genre</p>
-          <div className="flex gap-2">
-            {['Football', 'Senior'].map(g => (
-              <span key={g} className="text-[11px] border border-gray-200 text-gray-600 rounded-full px-3 py-1">
-                {g}
-              </span>
-            ))}
+          <div>
+            <h3 className="font-bold text-[15px] text-black">Stadion</h3>
+            <p className="text-[14px] text-black mt-[4px]">{match.stadium}</p>
           </div>
-        </div>
 
-        {/* Status kuota */}
-        <div>
-          <p className="text-[13px] font-bold text-gray-900 mb-2">Status Kuota Tribun</p>
-          <div className="space-y-1.5">
-            {[
-              { name: 'Tribun Barat',   status: 'Tersedia',      dot: '#22C55E' },
-              { name: 'Tribun Utara',   status: 'Sisa 40 Kursi', dot: '#F59E0B' },
-              { name: 'Tribun Timur',   status: 'Sisa 65 Kursi', dot: '#F59E0B' },
-              { name: 'Tribun Selatan', status: 'Hampir Habis',  dot: '#EF4444' },
-            ].map(t => (
-              <div key={t.name} className="flex items-center gap-2">
-                 <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: t.dot }} />
-                 <p className="text-[12px] text-gray-700">
-                   <span className="font-medium">{t.name}</span>
-                   <span className="text-gray-400"> · {t.status}</span>
-                 </p>
-              </div>
-            ))}
+          {/* Map Iframe */}
+          <div className="w-full h-[160px] rounded-[12px] overflow-hidden bg-gray-100 shadow-sm">
+            <iframe
+              src={`https://www.google.com/maps?q=${encodeURIComponent(match.stadium + ', Indonesia')}&output=embed`}
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen={false}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            ></iframe>
           </div>
-        </div>
 
-        {/* Catatan penting */}
-        <div className="rounded-2xl border border-gray-100 overflow-hidden">
-          <button
-            onClick={() => setShowNotes(v => !v)}
-            className="w-full flex items-center justify-between px-4 py-3.5 bg-gray-50 hover:bg-gray-100 transition"
-          >
-            <div className="flex items-center gap-2">
-              <Info size={14} className="text-[#EF3E42]" />
-              <span className="text-[13px] font-bold text-gray-900">Catatan Penting</span>
+          {/* Status Kuota Tribun */}
+          <div>
+            <h3 className="font-bold text-[15px] text-black mb-[8px]">Status Kuota Tribun</h3>
+            <ul className="list-disc pl-[20px] space-y-[4px]">
+              <li className="text-[14px] text-black">Tribun Barat : Tersedia</li>
+              <li className="text-[14px] text-black">Tribun Utara : Sisa 40 Kursi</li>
+              <li className="text-[14px] text-black">Tribun Timur : Sisa 65 Kursi</li>
+              <li className="text-[14px] text-black">Tribun Selatan : Hampir Habis</li>
+            </ul>
+          </div>
+
+          {/* Genre */}
+          <div>
+            <h3 className="font-bold text-[15px] text-black mb-[12px]">Genre</h3>
+            <div className="flex gap-[12px]">
+              <span className="text-[12px] border border-gray-300 text-black rounded-full px-[20px] py-[6px] font-medium">Football</span>
+              <span className="text-[12px] border border-gray-300 text-black rounded-full px-[20px] py-[6px] font-medium">{match.tag || 'Senior'}</span>
             </div>
-            {showNotes
-              ? <ChevronUp size={15} className="text-gray-400" />
-              : <ChevronDown size={15} className="text-gray-400" />
-            }
-          </button>
-          {showNotes && (
-            <ol className="px-5 pt-3 pb-4 space-y-2.5 list-decimal list-outside pl-8">
-              {NOTES.map((note, i) => (
-                <li key={i} className="text-[11px] text-gray-600 leading-relaxed">{note}</li>
+          </div>
+
+          {/* Catatan Penting */}
+          <div>
+            <h3 className="font-bold text-[15px] text-black mb-[8px]">Catatan Penting</h3>
+            <ol className="list-decimal pl-[20px] space-y-[6px]">
+              {NOTES.map((note, index) => (
+                <li key={index} className="text-[13px] text-black leading-relaxed">
+                  {note}
+                </li>
               ))}
             </ol>
-          )}
+          </div>
         </div>
-
       </div>
 
-      {/* Bottom CTA */}
-      <div className="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-white border-t border-gray-100 px-5 py-4">
-        <Link
-          to="/select-tribun"
-          className="block w-full bg-[#EF3E42] text-white font-bold text-[15px] py-4 rounded-full text-center active:scale-[0.98] transition-transform"
+      {/* ── FOOTER BUTTON ── */}
+      <div className="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-white px-[24px] py-[20px] border-t border-gray-100 z-50 pb-safe">
+        <button
+          onClick={() => navigate('/tribun-selection', { state: { match } })}
+          className="w-full bg-[#EF3E42] text-white font-bold py-[16px] rounded-[24px] text-[16px] hover:bg-[#d63437] transition shadow-lg active:scale-95"
         >
-          Pesan Tiket
-        </Link>
+          Pesan
+        </button>
       </div>
+
     </div>
   )
 }

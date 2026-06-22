@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import * as THREE from 'three'
@@ -12,14 +12,14 @@ export const BASES: Record<string, number> = {
 }
 
 export const ZONES = [
-  { id: 'vvip_barat',          label: 'VVIP Barat',         price: 'Rp 1.500.000', status: 'Tersedia',       base: 'barat',   ring: 'inner', color: '#EA580C' },
-  { id: 'vip_barat',           label: 'VIP Barat',          price: 'Rp 500.000',   status: 'Sisa 28 Kursi',  base: 'barat',   ring: 'outer', color: '#EAB308' },
-  { id: 'cat1_timur',          label: 'CAT 1 Timur',        price: 'Rp 350.000',   status: 'Tersedia',       base: 'timur',   ring: 'inner', color: '#2563EB' },
-  { id: 'behind_goals_utara',  label: 'Behind Goals Utara', price: 'Rp 150.000',   status: 'Hampir Habis',   base: 'utara',   ring: 'inner', color: '#DC2626' },
-  { id: 'behind_goals_selatan',label: 'Behind Goals Selatan',price: 'Rp 150.000',  status: 'Sisa 40 Kursi',  base: 'selatan', ring: 'inner', color: '#DC2626' },
-  { id: 'tribun_timur',        label: 'Tribun Timur',       price: 'Rp 200.000',   status: 'Tersedia',       base: 'timur',   ring: 'outer', color: '#0EA5E9' },
-  { id: 'tribun_utara',        label: 'Tribun Utara',       price: 'Rp 200.000',   status: 'Tersedia',       base: 'utara',   ring: 'outer', color: '#10B981' },
-  { id: 'tribun_selatan',      label: 'Tribun Selatan',     price: 'Rp 200.000',   status: 'Sisa 65 Kursi',  base: 'selatan', ring: 'outer', color: '#10B981' },
+  { id: 'vvip_barat',          label: 'VVIP Barat',         price: 'Rp 1.500.000', priceNum: 1500000, status: 'Tersedia',       base: 'barat',   ring: 'inner', color: '#EA580C' },
+  { id: 'vip_barat',           label: 'VIP Barat',          price: 'Rp 500.000',   priceNum: 500000,  status: 'Sisa 28 Kursi',  base: 'barat',   ring: 'outer', color: '#EAB308' },
+  { id: 'cat1_timur',          label: 'CAT 1 Timur',        price: 'Rp 350.000',   priceNum: 350000,  status: 'Tersedia',       base: 'timur',   ring: 'inner', color: '#2563EB' },
+  { id: 'behind_goals_utara',  label: 'Behind Goals Utara', price: 'Rp 150.000',   priceNum: 150000,  status: 'Hampir Habis',   base: 'utara',   ring: 'inner', color: '#DC2626' },
+  { id: 'behind_goals_selatan',label: 'Behind Goals Selatan',price: 'Rp 150.000',  priceNum: 150000,  status: 'Sisa 40 Kursi',  base: 'selatan', ring: 'inner', color: '#DC2626' },
+  { id: 'tribun_timur',        label: 'Tribun Timur',       price: 'Rp 200.000',   priceNum: 200000,  status: 'Tersedia',       base: 'timur',   ring: 'outer', color: '#0EA5E9' },
+  { id: 'tribun_utara',        label: 'Tribun Utara',       price: 'Rp 200.000',   priceNum: 200000,  status: 'Tersedia',       base: 'utara',   ring: 'outer', color: '#10B981' },
+  { id: 'tribun_selatan',      label: 'Tribun Selatan',     price: 'Rp 200.000',   priceNum: 200000,  status: 'Sisa 65 Kursi',  base: 'selatan', ring: 'outer', color: '#10B981' },
 ]
 
 export const SHORT_NAMES: Record<string, string> = {
@@ -57,7 +57,7 @@ function Stand({ zone, isSelected, onClick, interactive = true }: any) {
     return s
   }, [innerR, outerR, startAngle, length])
 
-  useFrame((state, delta) => {
+  useFrame((_state, delta) => {
     if (!meshRef.current) return
     const targetY = isSelected ? yPos + 0.8 : (hovered && interactive) ? yPos + 0.3 : yPos
     meshRef.current.position.y = THREE.MathUtils.lerp(meshRef.current.position.y, targetY, 12 * delta)
@@ -91,7 +91,7 @@ function Stand({ zone, isSelected, onClick, interactive = true }: any) {
         setHovered(true); 
         document.body.style.cursor = 'pointer' 
       }}
-      onPointerOut={(e) => { 
+      onPointerOut={() => { 
         if (!interactive) return;
         setHovered(false); 
         document.body.style.cursor = 'auto' 
