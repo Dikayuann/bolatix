@@ -1,12 +1,13 @@
 import { useState, useRef, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 
 export default function OTPPage() {
   const [otp, setOtp] = useState(['', '', '', ''])
-  const [loading, setLoading] = useState(false)
   const inputRefs = [useRef<HTMLInputElement>(null), useRef<HTMLInputElement>(null), useRef<HTMLInputElement>(null), useRef<HTMLInputElement>(null)]
   const navigate = useNavigate()
+  const location = useLocation()
+  const from = location.state?.from
 
   useEffect(() => {
     inputRefs[0].current?.focus()
@@ -32,65 +33,72 @@ export default function OTPPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    setLoading(true)
-    setTimeout(() => {
-      setLoading(false)
-      navigate('/verification-success')
-    }, 1500)
+    navigate('/verification-loading', { state: { from } })
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-white px-6 pt-12 pb-10">
-      {/* Back Button */}
-      <button onClick={() => navigate(-1)} className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-200 hover:bg-gray-50 transition mb-8">
-        <ArrowLeft size={16} className="text-gray-700" />
-      </button>
-
-      {/* Title */}
-      <div className="text-center mb-8">
-        <h1 className="text-xl font-black text-gray-900 mb-2">Masukkan Kode Verifikasi</h1>
-        <p className="text-gray-400 text-xs px-4 leading-relaxed">
-          Silakan masukkan 4 digit kode yang<br/>
-          dikirimkan ke <span className="text-[#1877F2]">rezamaulana@gmail.com</span>
-        </p>
-      </div>
-
-      {/* OTP Inputs */}
-      <form onSubmit={handleSubmit} className="flex flex-col flex-1">
-        <div className="flex justify-center gap-3 mb-8">
-          {otp.map((digit, index) => (
-            <input
-              key={index}
-              ref={inputRefs[index]}
-              type="text"
-              maxLength={1}
-              value={digit}
-              onChange={(e) => handleChange(index, e.target.value)}
-              onKeyDown={(e) => handleKeyDown(index, e)}
-              className="w-12 h-14 bg-gray-200 rounded-lg text-center text-xl font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#EF3E42] focus:bg-white transition-all"
-            />
-          ))}
-        </div>
-
-        <div className="text-center mb-auto">
-          <p className="text-xs text-gray-400 mb-1">Belum menerima kode OTP?</p>
-          <button type="button" className="text-[#1877F2] text-xs font-bold hover:underline">
-            Kirim kembali kode
-          </button>
-        </div>
-
-        {/* Submit Button */}
-        <button
-          type="submit"
-          disabled={loading || otp.some(d => d === '')}
-          className="w-full bg-[#EF3E42] text-white font-bold py-3.5 rounded-full text-sm hover:bg-[#d63437] transition shadow-md disabled:opacity-50 mt-8"
+    <div className="flex flex-col min-h-screen bg-white">
+      <div className="w-full px-[32px] pt-[24px] pb-[155px] flex flex-col relative h-full min-h-screen">
+        
+        {/* Back Button */}
+        <button 
+          onClick={() => navigate(-1)} 
+          className="w-[40px] h-[40px] flex items-center justify-center rounded-full border border-[rgba(0,0,0,0.1)] hover:bg-gray-50 transition-colors mb-[98px]"
         >
-          {loading ? 'Memverifikasi...' : 'Kirim'}
+          <ArrowLeft size={20} className="text-black" />
         </button>
-      </form>
 
-      {/* Bottom indicator line */}
-      <div className="w-32 h-1 bg-gray-900 rounded-full mx-auto mt-6" />
+        {/* Title Group */}
+        <div className="flex flex-col items-center text-center mb-[34px]">
+          <h1 className="text-[24px] font-bold text-black mb-[17px]">
+            Masukkan Kode Verifikasi
+          </h1>
+          <p className="text-[#666] text-[14px] font-medium tracking-[-0.28px] w-[238px]">
+            Silahkan masukkan 4 digit kode yang dikirimkan ke <span className="font-bold">example@gmail.com</span>
+          </p>
+        </div>
+
+        {/* OTP Form */}
+        <form onSubmit={handleSubmit} className="flex flex-col flex-grow relative">
+          
+          <div className="flex justify-center gap-[24px] mb-[44px]">
+            {otp.map((digit, index) => (
+              <input
+                key={index}
+                ref={inputRefs[index]}
+                type="text"
+                maxLength={1}
+                value={digit}
+                onChange={(e) => handleChange(index, e.target.value)}
+                onKeyDown={(e) => handleKeyDown(index, e)}
+                className="w-[54px] h-[54px] bg-[#f4f4f4] rounded-[10px] text-center text-[24px] font-bold text-black focus:outline-none focus:ring-2 focus:ring-[#ef233c] focus:bg-white transition-all shadow-[0_2px_4px_rgba(0,0,0,0.05)]"
+              />
+            ))}
+          </div>
+
+          <div className="text-center flex flex-col items-center gap-[12px] mb-8">
+            <p className="text-[14px] text-[#666] font-medium">Belum mendapatkan kode OTP?</p>
+            <button type="button" className="text-[#1877F2] text-[14px] font-bold hover:underline">
+              Kirimkan kode ulang
+            </button>
+          </div>
+
+          {/* Submit Button */}
+          <div className="mt-auto w-full">
+            <button
+              type="submit"
+              disabled={otp.some(d => d === '')}
+              className="w-full bg-[#ef233c] h-[43px] flex items-center justify-center rounded-[30px] hover:bg-[#d61e33] transition-colors disabled:opacity-50"
+            >
+              <span className="text-[18px] font-bold text-white tracking-[-0.18px]">
+                Berikut
+              </span>
+            </button>
+          </div>
+        </form>
+
+      </div>
     </div>
   )
 }
+

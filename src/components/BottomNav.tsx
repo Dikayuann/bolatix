@@ -7,7 +7,7 @@ export default function BottomNav() {
   const navItems = [
     { path: '/home', label: 'Beranda', icon: Home },
     { path: '/my-tickets', label: 'Tiket Saya', icon: Ticket },
-    { path: '/statistics', label: 'Statistik', icon: BarChart2 },
+    { path: '/statistics', label: 'Pertandingan', icon: BarChart2 },
     { path: '/profile', label: 'Profil Saya', icon: User },
   ]
 

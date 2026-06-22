@@ -1,45 +1,41 @@
 import { Link } from 'react-router-dom'
-import { Users, ArrowRight } from 'lucide-react'
 
 export default function CommunitySection() {
   return (
-    <section className="py-6 px-4 md:px-8 max-w-6xl mx-auto">
-      <div className="bg-gradient-to-br from-red-600 to-red-800 rounded-3xl p-6 md:p-8 relative overflow-hidden">
-        {/* Decorative circles */}
-        <div className="absolute -top-8 -right-8 w-32 h-32 bg-white/10 rounded-full" />
-        <div className="absolute -bottom-6 -left-6 w-24 h-24 bg-white/10 rounded-full" />
-        <div className="absolute top-4 right-16 w-3 h-3 bg-white/30 rounded-full" />
-        <div className="absolute bottom-8 right-8 w-2 h-2 bg-white/20 rounded-full" />
+    <section className="bg-[#d90429] rounded-[24px] p-[24px] flex flex-col items-center justify-center relative overflow-hidden text-center mx-auto max-w-6xl shadow-sm mb-[48px]">
+      
+      {/* Decorative background paw / circles (simulated) */}
+      <div className="absolute -top-[46px] -right-[46px] w-[194px] h-[125px] rotate-12 bg-white/5 rounded-full blur-xl pointer-events-none" />
+      <div className="absolute bottom-[20px] left-[-30px] w-[150px] h-[150px] bg-white/5 rounded-full blur-xl pointer-events-none" />
 
-        <div className="relative z-10">
-          <div className="flex items-center gap-2 mb-3">
-            <Users size={18} className="text-white/80" />
-            <span className="text-white/80 text-sm font-semibold">Komunitas Bolatix</span>
-          </div>
-          <h2 className="text-2xl md:text-3xl font-black text-white mb-2">
-            Gabung Komunitas<br />Bolatix Sekarang!
+      {/* Content */}
+      <div className="relative z-10 flex flex-col items-center gap-[16px] w-full">
+        
+        {/* Texts */}
+        <div className="flex flex-col items-center">
+          <h2 className="font-bold text-[24px] text-white leading-[32px] text-center mb-[8px]">
+            Gabung Komunitas<br />Bolatix
           </h2>
-          <p className="text-white/75 text-sm mb-5 max-w-sm">
-            Dapatkan notifikasi laga terbaru, promo eksklusif, dan info tiket langsung di tanganmu.
+          <p className="font-normal text-[16px] text-[#ffccd5] leading-[24px] text-center max-w-[280px]">
+            Dapatkan info eksklusif, jadwal terbaru, dan promo tiket khusus hanya untuk anggota terdaftar.
           </p>
+        </div>
 
-          {/* Email input */}
-          <div className="flex gap-2 mb-4">
-            <input
-              type="email"
-              placeholder="Masukkan Email Kamu"
-              className="flex-1 px-4 py-3 rounded-xl bg-white/20 backdrop-blur text-white placeholder-white/60 border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50 text-sm"
-            />
-          </div>
-
+        {/* Form area */}
+        <div className="w-full max-w-[300px] flex flex-col gap-[12px]">
+          <input
+            type="email"
+            placeholder="Masukkan Email Anda"
+            className="w-full bg-white text-black placeholder-gray-400 font-normal text-[15px] rounded-[30px] px-[24px] py-[14px] outline-none shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1)]"
+          />
           <Link
             to="/register"
-            className="inline-flex items-center gap-2 bg-white hover:bg-gray-100 text-red-600 font-bold px-6 py-3 rounded-xl transition-all shadow-md hover:-translate-y-0.5"
+            className="w-full bg-white text-[#ef233c] font-bold text-[15px] rounded-[30px] px-[24px] py-[14px] text-center shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1)] hover:bg-gray-50 transition-colors"
           >
             Daftar Sekarang
-            <ArrowRight size={16} />
           </Link>
         </div>
+
       </div>
     </section>
   )

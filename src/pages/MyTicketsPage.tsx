@@ -1,113 +1,133 @@
-import { Link, useNavigate } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ShoppingCart, Bell, Ticket, ChevronRight, Clock, MapPin } from 'lucide-react'
 import BottomNav from '../components/BottomNav'
-
-// ─── Ticket thumbnail: FIFA Matchday ────────────────────────────────────────
-function FifaThumb() {
-  return (
-    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="64" height="64" rx="12" fill="#F1F3F5" />
-      {/* Red ribbon top */}
-      <rect x="0" y="0" width="64" height="10" rx="0" fill="#EF3E42" />
-      <rect x="0" y="0" width="64" height="10" rx="12" fill="#EF3E42" />
-      {/* Center emblem circle */}
-      <circle cx="32" cy="36" r="14" fill="#D0D5DD" />
-      <circle cx="32" cy="36" r="10" fill="#fff" />
-      {/* Soccer ball lines */}
-      <circle cx="32" cy="36" r="6" fill="#1a1a1a" />
-      <polygon points="32,30 34.9,32.2 33.8,35.6 30.2,35.6 29.1,32.2" fill="white" />
-      <polygon points="26,33.5 29.1,32.2 30.2,35.6 27.8,37.8 25,36" fill="white" />
-      <polygon points="38,33.5 34.9,32.2 33.8,35.6 36.2,37.8 39,36" fill="white" />
-      {/* Date text */}
-      <rect x="14" y="52" width="36" height="5" rx="2.5" fill="#E4E7EC" />
-    </svg>
-  )
-}
-
-// ─── Ticket thumbnail: ASEAN U19 ─────────────────────────────────────────────
-function AseanThumb() {
-  return (
-    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="64" height="64" rx="12" fill="#F59E0B" />
-      {/* Top stripe */}
-      <rect x="0" y="0" width="64" height="10" rx="12" fill="#EF3E42" />
-      {/* Stars row */}
-      <text x="32" y="30" textAnchor="middle" fontSize="16" fill="#fff">⭐</text>
-      {/* Bottom label */}
-      <rect x="8" y="44" width="48" height="6" rx="3" fill="#fff" opacity="0.5" />
-      <rect x="14" y="53" width="36" height="5" rx="2.5" fill="#fff" opacity="0.3" />
-    </svg>
-  )
-}
+import logo1 from '../assets/logo1.png'
+import { timnasMatches } from '../data/matches'
 
 const tickets = [
-  {
-    id: 1,
-    title: 'FIFA Matchday : Indonesia vs Mozambik',
-    date: 'Selasa, 9 Juni 2026',
-    thumb: <FifaThumb />,
-  },
-  {
-    id: 2,
-    title: 'ASEAN U19 BOYS CHAMPIONSHIP : Indonesia vs Vietnam',
-    date: 'Rabu, 10 Juni 2026',
-    thumb: <AseanThumb />,
-  },
+  { id: 1, match: timnasMatches[0], status: 'Aktif', seat: 'Tribun Utara - K12', ticketCode: 'BLT-2026-001' },
+  { id: 2, match: timnasMatches[2], status: 'Aktif', seat: 'VIP Zone - A3', ticketCode: 'BLT-2026-002' },
 ]
 
 export default function MyTicketsPage() {
-  const navigate = useNavigate()
+  const [activeTab, setActiveTab] = useState('aktif')
 
   return (
-    <div className="flex flex-col min-h-screen bg-white pb-24">
-      {/* ── HEADER ── */}
-      <header className="flex items-center px-4 pt-12 pb-4 bg-white sticky top-0 z-40">
-        <button
-          onClick={() => navigate(-1)}
-          className="w-9 h-9 flex items-center justify-center rounded-full border border-gray-200 hover:bg-gray-50 transition"
-        >
-          <ArrowLeft size={18} className="text-gray-800" />
-        </button>
-        <h1 className="flex-1 text-center font-bold text-base text-gray-900 pr-9">
-          Tiket Saya
-        </h1>
-      </header>
+    <div className="flex flex-col min-h-screen bg-white font-['Inter',sans-serif]">
+      <div className="w-full max-w-md mx-auto relative h-full min-h-screen bg-[#F8FAFC] pb-[90px] shadow-2xl">
 
-      {/* ── CONTENT ── */}
-      <div className="px-4 mt-2">
-        <h2 className="font-bold text-sm text-gray-900 mb-4">Terbaru</h2>
-
-        <div className="space-y-3">
-          {tickets.map((ticket) => (
-            <Link
-              key={ticket.id}
-              to="/ticket-detail"
-              className="flex items-center gap-3 border border-gray-200 rounded-2xl p-3 bg-white shadow-sm hover:border-[#EF3E42] hover:shadow-md transition-all duration-200 active:scale-[0.98]"
-            >
-              {/* Thumbnail */}
-              <div className="flex-shrink-0 rounded-xl overflow-hidden">
-                {ticket.thumb}
-              </div>
-
-              {/* Text */}
-              <div className="flex-1 min-w-0">
-                <p className="font-bold text-[13px] text-gray-900 leading-snug line-clamp-2">
-                  {ticket.title}
-                </p>
-                <p className="text-[11px] text-gray-400 mt-1">{ticket.date}</p>
-              </div>
-
-              {/* Arrow indicator */}
-              <div className="flex-shrink-0 w-5 h-5 flex items-center justify-center text-gray-300">
-                <svg width="7" height="12" viewBox="0 0 7 12" fill="none">
-                  <path d="M1 1l5 5-5 5" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
+        {/* ── HEADER ── */}
+        <header className="sticky top-0 bg-white/95 backdrop-blur-sm px-[24px] pt-[16px] pb-[16px] flex items-center justify-between z-40 border-b border-gray-100">
+          <img src={logo1} alt="Bolatix" className="h-[28px] object-contain" />
+          <div className="flex items-center gap-[16px]">
+            <Link to="/cart" className="text-black hover:text-gray-700 transition">
+              <ShoppingCart size={22} strokeWidth={2.2} />
             </Link>
+            <Link to="/notifications" className="text-black hover:text-gray-700 transition relative">
+              <Bell size={22} strokeWidth={2.2} />
+              <div className="absolute top-0 right-0 w-[8px] h-[8px] bg-[#d90429] rounded-full border-[1.5px] border-white" />
+            </Link>
+            <Link to="/profile" className="w-[28px] h-[28px] bg-gray-200 rounded-full overflow-hidden flex items-center justify-center shadow-sm hover:ring-2 hover:ring-[#EF3E42] transition-all">
+              <img src="https://i.pravatar.cc/150?img=11" alt="User" className="w-full h-full object-cover" />
+            </Link>
+          </div>
+        </header>
+
+        {/* ── PAGE TITLE ── */}
+        <div className="px-[24px] pt-[20px] pb-[16px] bg-white border-b border-gray-100">
+          <h1 className="font-black text-[18px] text-gray-900">Tiket Saya</h1>
+          <p className="text-[12px] text-gray-400 mt-[2px]">Kelola semua tiket pertandingan Anda</p>
+        </div>
+
+        {/* ── TABS ── */}
+        <div className="bg-white px-[24px] flex gap-[24px] border-b border-gray-100">
+          {['Aktif', 'Riwayat'].map(tab => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab.toLowerCase())}
+              className={`pb-[12px] pt-[14px] text-[13px] font-bold transition-colors relative whitespace-nowrap ${
+                activeTab === tab.toLowerCase() ? 'text-[#EF3E42]' : 'text-gray-400 hover:text-gray-600'
+              }`}
+            >
+              {tab}
+              {activeTab === tab.toLowerCase() && (
+                <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#EF3E42] rounded-t-full" />
+              )}
+            </button>
           ))}
         </div>
-      </div>
 
+        {/* ── CONTENT ── */}
+        <div className="px-[24px] pt-[20px] flex flex-col gap-[14px]">
+          {activeTab === 'aktif' ? (
+            tickets.map((ticket) => (
+              <Link
+                key={ticket.id}
+                to="/ticket-detail"
+                state={{ match: ticket.match }}
+                className="block bg-white rounded-[20px] border border-gray-100 shadow-sm hover:shadow-md hover:border-[#EF3E42]/30 transition-all duration-200 overflow-hidden"
+              >
+                <div className="p-[16px]">
+                  {/* Status badge */}
+                  <div className="flex items-center justify-between mb-[12px]">
+                    <span className="bg-green-50 text-green-600 text-[10px] font-bold px-[10px] py-[4px] rounded-full border border-green-100">
+                      ✓ {ticket.status}
+                    </span>
+                    <span className="text-[10px] text-gray-400 font-mono">{ticket.ticketCode}</span>
+                  </div>
+
+                  {/* Match info row */}
+                  <div className="flex items-center gap-[14px]">
+                    {/* Thumbnail */}
+                    <div className="flex-shrink-0 w-[56px] h-[56px] rounded-[12px] overflow-hidden bg-gray-50 border border-gray-100 shadow-sm">
+                      <img
+                        src={ticket.match.graphic || ticket.match.team1?.logo}
+                        alt={ticket.match.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+
+                    {/* Text */}
+                    <div className="flex-1 min-w-0">
+                      <p className="font-black text-[13px] text-gray-900 leading-tight line-clamp-2 mb-[6px]">
+                        {ticket.match.title}
+                      </p>
+                      <div className="flex flex-col gap-[3px]">
+                        <div className="flex items-center gap-[5px]">
+                          <Clock size={10} className="text-gray-400 flex-shrink-0" />
+                          <span className="text-[11px] text-gray-500">{ticket.match.date} · {ticket.match.time}</span>
+                        </div>
+                        <div className="flex items-center gap-[5px]">
+                          <MapPin size={10} className="text-gray-400 flex-shrink-0" />
+                          <span className="text-[11px] text-gray-500 truncate">{ticket.match.location}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <ChevronRight size={16} className="text-gray-300 flex-shrink-0" />
+                  </div>
+
+                  {/* Seat Info */}
+                  <div className="mt-[12px] pt-[12px] border-t border-dashed border-gray-100 flex items-center gap-[6px]">
+                    <Ticket size={12} className="text-[#EF3E42]" />
+                    <span className="text-[11px] font-bold text-gray-600">{ticket.seat}</span>
+                  </div>
+                </div>
+              </Link>
+            ))
+          ) : (
+            <div className="flex flex-col items-center justify-center py-[60px] gap-[12px]">
+              <div className="w-[64px] h-[64px] rounded-full bg-gray-100 flex items-center justify-center">
+                <Ticket size={28} className="text-gray-300" />
+              </div>
+              <p className="text-[14px] font-bold text-gray-400">Belum ada riwayat tiket</p>
+              <p className="text-[12px] text-gray-300 text-center">Tiket yang sudah digunakan akan muncul di sini</p>
+            </div>
+          )}
+        </div>
+
+      </div>
       <BottomNav />
     </div>
   )

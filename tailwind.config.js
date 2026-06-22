@@ -29,9 +29,11 @@ export default {
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',
-        'slide-up': 'slideUp 0.4s ease-out',
+        'slide-up': 'slideUp 0.3s ease-out',
         'slide-in-right': 'slideInRight 0.4s ease-out',
         'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
+        'scale-in': 'scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+        'fade-in-up': 'fadeInUp 0.5s ease-out',
       },
       keyframes: {
         fadeIn: {
