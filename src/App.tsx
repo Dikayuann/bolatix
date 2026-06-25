@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import ScrollToTop from './components/ScrollToTop'
 import SplashPage from './pages/SplashPage'
 import OnboardingPage from './pages/OnboardingPage'
@@ -41,6 +42,7 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <SpeedInsights />
       <div className="min-h-screen bg-gray-50 flex justify-center">
         <div className="w-full max-w-[430px] min-h-screen bg-white relative overflow-x-hidden shadow-2xl">
           <Routes>
